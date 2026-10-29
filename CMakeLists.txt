@@ -9,7 +9,7 @@ else()
 endif()
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(QuestsinPauseMenu VERSION 1.5.2)
+project(QuestsinPauseMenu VERSION 1.7.0)
 
 file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS src/*.cpp)
 
@@ -23,4 +23,9 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
+#CPMAddPackage("gh:kingminer7/emerald#main")
+add_subdirectory(../emerald ${CMAKE_CURRENT_BINARY_DIR}/emerald)
+
 setup_geode_mod(${PROJECT_NAME})
+
+target_link_libraries(${PROJECT_NAME} Emerald)

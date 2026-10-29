@@ -3,24 +3,23 @@
 #include "MiniShopLayer.hpp"
 #include "ModLayers.hpp"
 #include "../Utils.hpp"
+#include <emerald/utils/Intercepter.hpp>
+#include <emerald/utils/NodeQuery.hpp>
+
+using namespace emerald;
 
 bool MiniTreasureRoom::init() {
-    toggleGMFadeHook(true);
     auto layer = SecretRewardsLayer::create(false);
-    toggleGMFadeHook(false);
-    if (!MiniLayer::init(layer, layer->getChildByID("exit-menu")->getChildByType<CCMenuItemSpriteExtra*>(0))) return false;
+    if (!PRMiniLayer::init(layer, layer->getChildByID("exit-menu")->getChildByType<CCMenuItemSpriteExtra*>(0))) return false;
     addBackgroundNode(layer->getChildByID("background"));
 
-    auto sm = layer->querySelector("main-contents > scroll-layer > pages > page5 > store-menu");
-    if (sm) {
+    NodeQuery(layer).id("main-contents").id("scroll-layer").id("pages").id("page5").id("store-menu").ifOk([](auto sm) {
         #define replaceShop(whose) \
-        if (auto whose = typeinfo_cast<CCMenuItemSpriteExtra*>(sm->getChildByID(#whose"-shop"))) { \
-            whose->setUserObject("intercepter"_spr, Intercepter::create(whose, [](Intercepter* inter, CCObject* sender) {  \
+        if (auto whose = typeinfo_cast<CCMenuItemSpriteExtra*>(sm->getChildByID(#whose"-shop"))) \
+            Intercepter::create(whose, [](Intercepter* inter, CCObject* sender) {  \
                 MiniShopLayer::create(static_cast<ShopType>(sender->getTag()))->show(); \
-            })); \
-        } else { \
-            log::error("Could not find shop {}!", #whose); \
-        }
+            }); \
+        else log::error("Could not find shop {}!", #whose);
 
         replaceShop(scratch);
         replaceShop(creator);
@@ -28,22 +27,22 @@ bool MiniTreasureRoom::init() {
         replaceShop(diamond);
 
         if (auto jam = typeinfo_cast<CCMenuItemSpriteExtra*>(sm->getChildByID("zilko.jam/jam-market-button"))) {
-            jam->setUserObject("intercepter"_spr, Intercepter::create(jam, [](Intercepter* inter, CCObject* sender) {
-                auto shop = stealLayer<JamMarketLayer>([inter] { inter->callOriginal(nullptr); });
+            Intercepter::create(jam, [](Intercepter* inter, auto) {
+                auto shop = stealLayer<JamMarketLayer>([inter] { inter->original(nullptr); });
                 if (!shop) return;
-                auto miniJam = MiniLayer<JamMarketLayer>::create(shop, shop->getChildByType<CCMenu*>(0)->getChildByType<CCMenuItemSpriteExtra*>(0));
-                miniJam->addBackgroundNode(shop->getChildByType<CCSprite*>(0));
+                auto miniJam = PRMiniLayer<JamMarketLayer>::create(shop, *NodeQuery<JamMarketLayer>(shop).type<CCMenu>().type<CCMenuItemSpriteExtra>());
+                miniJam->addBackgroundNode(*NodeQuery<JamMarketLayer>(shop).type<CCSprite>(0));
                 miniJam->show();
-            }));
+            });
         }
-    }
+    });
 
     return true;
 }
 
 void MiniTreasureRoom::onClose(CCObject* sender) {
     if (!m_layer->m_inMainLayer) return m_layer->onBack(sender);
-    MiniLayer::onClose(sender);
+    PRMiniLayer::onClose(sender);
 }
 
 MiniTreasureRoom* MiniTreasureRoom::create()  {

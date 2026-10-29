@@ -1,13 +1,17 @@
-# Rewards in Pause Menu
+# Pause Rewards
 
-Adds buttons to the pause menu for the following:
+Adds a popup to claim rewards to the pause menu, alongside or replacing RobTop's button.
 
 - Quests
 - Daily Chests
 - Paths
-- Treasure Room Chests
+- Treasure Room
 
-You can change which side each button is on in mod settings!
+You can change which side the button is on in mod settings.
+
+Also supports the editor pause menu.
+
+Thank you [Starry](https://github.com/StarryDawn72/) for the quest sprite remake!
 
 ## Support me!
 

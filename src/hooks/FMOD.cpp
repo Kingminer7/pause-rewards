@@ -1,17 +1,29 @@
-#include "FMOD.hpp"
+#include <Geode/modify/System.hpp>
+#include "../Utils.hpp"
 
-FMOD_RESULT HookedFMODSystem::playSound(FMOD::Sound* sound, FMOD::ChannelGroup* channelgroup, bool paused, FMOD::Channel** channel)  {
-    if (CCScene::get()->getChildByType<PauseLayer>(0)) {
-        if (channelgroup == FMODAudioEngine::get()->m_globalChannel) {
-            channelgroup = g_group;
-            g_group->setVolume(FMODAudioEngine::get()->m_sfxVolume);
+using namespace geode::prelude;
+
+class $modify(HookedFMODSystem, FMOD::System) {
+    static void onModify(auto& self) {
+        if (auto h = self.getHook("FMOD::System::playSound")) {
+            auto helper = PRHelper::get();
+            helper->addPauseHook(h.unwrap());
         }
     }
-    return System::playSound(sound, channelgroup, paused, channel);
-}
+
+    FMOD_RESULT playSound(FMOD::Sound* sound, FMOD::ChannelGroup* channelgroup, bool paused, FMOD::Channel** channel)  {
+        auto helper = PRHelper::get();
+        if (channelgroup == FMODAudioEngine::get()->m_globalChannel) {
+            channelgroup = helper->m_fmodGroup;
+            helper->m_fmodGroup->setVolume(FMODAudioEngine::get()->m_sfxVolume);
+        }
+        return System::playSound(sound, channelgroup, paused, channel);
+    }
+};
 
 $on_mod(Loaded) {
     auto system = FMODAudioEngine::get()->m_system;
-    system->createChannelGroup("SFX", &g_group);
-    g_group->setVolume(FMODAudioEngine::get()->m_sfxVolume);
+    auto helper = PRHelper::get();
+    system->createChannelGroup("SFX", &helper->m_fmodGroup);
+    helper->m_fmodGroup->setVolume(FMODAudioEngine::get()->m_sfxVolume);
 }

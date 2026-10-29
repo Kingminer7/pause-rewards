@@ -1,20 +1,22 @@
 {
-  "geode": "5.8.2",
+  "geode": "5.11.2",
   "gd": {
-    "win": "2.2081",
-    "android": "2.2081",
-    "mac": "2.2081",
-    "ios": "2.2081"
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
   },
   "id": "km7dev.quests_in_pause_menu",
-  "name": "Rewards in Pause Menu",
+  "name": "Pause Rewards",
   "version": "v1.6.2",
   "developer": "km7dev",
-  "description": "Adds reward access to the pause menu",
+  "description": "Adds a popup for rewards to the pause menu.",
   "resources": {
-    "sprites": [
-      "res/*.png"
-    ]
+    "spritesheets": {
+      "PR_rewardsSheet01": [
+        "res/*.png"
+      ]
+    }
   },
   "links": {
     "source": "https://codeberg.org/km7dev/rewards-in-pause"
@@ -23,73 +25,40 @@
     "geode.node-ids": ">=1.22.0"
   },
   "settings": {
-    "pause-title": {
-      "type": "title",
-      "name": "Pause Menu"
-    },
     "pause": {
+      "type": "string",
+      "name": "Pause Menu Location",
+      "description": "Adds a button to open the rewards popup to the pause menu.",
+      "default": "Left",
+      "one-of": ["Left", "Right", "Disabled"]
+    },
+    "only-if-quests": {
       "type": "bool",
-      "name": "Show in Pause Menu",
-      "description": "Adds either buttons or the popup to the pause menu.",
+      "name": "Match vanilla visibility",
+      "description": "Only adds the button if the quests button would be in the pause menu.",
       "default": true
     },
-    "pause-popup": {
+    "hide-quests": {
       "type": "bool",
-      "name": "Use Popup",
-      "description": "Uses a popup rather than individual buttons.",
-      "default": false,
-      "enable-if": "pause"
-    },
-    "chests": {
-      "type":"string",
-      "default": "On Left",
-      "one-of": ["Off", "On Left", "On Right"],
-      "name": "Chest Button",
-      "description": "Choose where the chest button will be placed in the pause menu.",
-      "enable-if": "pause && !pause-popup"
-    },
-    "quests": {
-      "type":"string",
-      "default": "On Right",
-      "one-of": ["Off", "On Left", "On Right"],
-      "name": "Quest Button",
-      "description": "Choose where the quest button will be placed.",
-      "enable-if": "pause && !pause-popup"
-    },
-    "paths": {
-      "type":"string",
-      "default": "On Left",
-      "one-of": ["Off", "On Left", "On Right"],
-      "name": "Path Button",
-      "description": "Choose where the path button will be placed.",
-      "enable-if": "pause && !pause-popup"
-    },
-    "treasure": {
-      "type":"string",
-      "default": "On Left",
-      "one-of": ["Off", "On Left", "On Right"],
-      "name": "Treasure Room Button",
-      "description": "Choose where the treasure room button will be placed.",
-      "enable-if": "pause && !pause-popup"
-    },
-    "editor-title": {
-      "type": "title",
-      "name": "Editor Pause Menu"
+      "name": "Hide Quests Button",
+      "description": "Hides the vanilla quests button to save space. Recommended to have this off if you don't have the rewards button enabled for the pause menu.",
+      "default": true
     },
     "editor": {
       "type": "bool",
       "name": "Show in Editor Pause Menu",
-      "description": "Adds a button for the popup to the Editor Pause Menu. Due to limited space, individual buttons are not supported.",
+      "description": "Adds a button for the popup to the Editor Pause Menu.",
       "default": false
-    },
-    "general-title": {
-      "type": "title",
-      "name": "General"
     },
     "transparent": {
       "type": "bool",
       "name": "Transparent Backgrounds",
       "description": "Makes backgrounds for the treasure room and shops transparent.",
+      "default": false
+    },
+    "gambling": {
+      "type": "bool",
+      "name": "Let's go gambling!",
       "default": false
     }
   }

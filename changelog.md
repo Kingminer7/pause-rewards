@@ -1,3 +1,13 @@
+# 1.7.0
+
+- Made it <cg>s</c>o you can only have the button to open the popup, due to how much is in the pause menu already
+- Improved on the alert icons
+- Added an option to hide the vanilla quests butt<cg>o</c>n
+- Adjusted the editor pause button to match the new editor pause menu better.
+- Added an easter e<cg>gg</c>.
+- Improved code readabilit<cg>y</c> and quality.
+- Did not update the changelog to include changes for 1.6.2.
+
 # 1.6.2
 
 - Fixed the sound effect volume

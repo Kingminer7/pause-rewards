@@ -4,7 +4,9 @@
 
 class RewardsPopup : public geode::Popup {
 protected:
-	bool init() override;
+	void keyDown(cocos2d::enumKeyCodes key, double timestamp) override;
+	size_t m_sogress = 0;
 public:
+	bool init() override;
 	static RewardsPopup* create();
 };

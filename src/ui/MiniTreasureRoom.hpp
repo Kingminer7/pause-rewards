@@ -1,14 +1,12 @@
 #pragma once
 
-#include "MiniLayer.hpp"
+#include "PRMiniLayer.hpp"
 
-struct Intercepter;
 using namespace geode::prelude;
 
-class MiniTreasureRoom : public MiniLayer<SecretRewardsLayer> {
-protected:
+class MiniTreasureRoom : public PRMiniLayer<SecretRewardsLayer> {
+public:
     bool init() override;
     void onClose(CCObject* sender) override;
-public:
     static MiniTreasureRoom* create();
 };

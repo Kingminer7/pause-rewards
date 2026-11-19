@@ -1,4 +1,5 @@
 #include <Geode/modify/EditorPauseLayer.hpp>
+#include <emerald/Prelude.hpp>
 #include <emerald/make/Make.hpp>
 #include <emerald/utils/NodeQuery.hpp>
 #include "../Utils.hpp"
@@ -6,7 +7,7 @@
 #include "../Events.hpp"
 
 using namespace geode::prelude;
-using namespace emerald;
+using namespace emerald::prelude;
 
 class $modify(RewardEditorPause, EditorPauseLayer) {
     struct Fields {
@@ -20,13 +21,14 @@ class $modify(RewardEditorPause, EditorPauseLayer) {
         if (!Mod::get()->getSettingValue<bool>("editor")) return true;
         m_fields.self(); // just so fields exists
         auto helper = PRHelper::get();
+
+        auto menu = getChildByID("settings-menu");
+
         auto btnNode = Make<NineSlice>::create("GJ_button_05.png")
             .size(82, 26)
             .children(
                 Make<Label>::create("Rewards", "bigFont.fnt")
-                    .with([](auto lab) {
-                        lab->setLimitLabelWidth(50.f);
-                    })
+                    .limitWidth(50.f)
                     .posAnchored(Anchor::Center, {-8, 1}),
                 Make<CCSprite>::createFrameName("rewards.png"_spr)
                     .scale(.3)
@@ -34,29 +36,24 @@ class $modify(RewardEditorPause, EditorPauseLayer) {
             )
             .layout(AnchorLayout::create());
 
-        auto btn = CCMenuItemExt::createSpriteExtra(btnNode, [](auto){
+        Make<CCMenuItemSpriteExtra>::createCB(btnNode, [](auto){
             RewardsPopup::create()->show();
-        });
-        btn->setID("rewards-button"_spr);
-        auto menu = getChildByID("settings-menu");
-        menu->addChild(btn);
-        menu->updateLayout();
+        }).id("rewards-button"_spr)
+            .intoParent(menu)
+            .updateLayout();
         helper->toggleGeneralHooks(true);
 
         const auto& check = [this](bool quests, bool chests) {
             NodeQuery(this).id("settings-menu").id<CCMenuItemSpriteExtra>("rewards-button"_spr).index(0).type<CCSprite>().ifOk([quests, chests](auto node) {
                 if (quests || chests) {
                     if (node->getChildByID("alert")) return;
-                    if (auto alert = CCSprite::createWithSpriteFrameName("exMark_001.png")) {
-                        alert->setScale(.6f);
-                        alert->setID("alert");
-                        alert->setPosition(CCPoint{40.f, 37.f});
-                        node->addChild(alert);
-                    }
-                } else {
-                    if (auto alert = node->getChildByID("alert")) {
-                        alert->removeFromParent();
-                    }
+                    Make<CCSprite>::createFrameName("exMark_001.png")
+                        .scale(.6f)
+                        .id("alert")
+                        .pos(40.f, 37.f)
+                        .parent(node);
+                } else if (auto alert = node->getChildByID("alert")) {
+                    alert->removeFromParent();
                 }
             });
         };

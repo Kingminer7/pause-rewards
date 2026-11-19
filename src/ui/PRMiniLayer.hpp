@@ -1,8 +1,9 @@
 #pragma once
 
+#include <emerald/Prelude.hpp>
 #include <emerald/nodes/MiniLayer.hpp>
 
-using namespace emerald;
+using namespace emerald::prelude;
 
 template <class T = cocos2d::CCLayer>
 class PRMiniLayer : public MiniLayer<T> {

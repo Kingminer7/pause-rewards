@@ -2,12 +2,10 @@
 
 #include <Geode/loader/Event.hpp>
 
-class ChestStatusEvent : public geode::Event<ChestStatusEvent, void()> {
-    public:
+struct ChestStatusEvent : geode::Event<ChestStatusEvent, void()> {
     using Event::Event;
 };
 
-class QuestStatusEvent : public geode::Event<QuestStatusEvent, void()> {
-    public:
+struct QuestStatusEvent : geode::Event<QuestStatusEvent, void()> {
     using Event::Event;
 };

@@ -24,8 +24,8 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 set(EMERLAD_SKIP_ALL ON)
-CPMAddPackage("gh:kingminer7/emerald#main")
-#add_subdirectory(../emerald ${CMAKE_CURRENT_BINARY_DIR}/emerald)
+#CPMAddPackage("gh:kingminer7/emerald#main")
+add_subdirectory(../emerald ${CMAKE_CURRENT_BINARY_DIR}/emerald)
 
 setup_geode_mod(${PROJECT_NAME})
 

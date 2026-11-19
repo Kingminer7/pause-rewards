@@ -6,7 +6,7 @@
 #include <emerald/utils/Intercepter.hpp>
 #include <emerald/utils/NodeQuery.hpp>
 
-using namespace emerald;
+using namespace emerald::prelude;
 
 bool MiniTreasureRoom::init() {
     auto layer = SecretRewardsLayer::create(false);
@@ -15,11 +15,11 @@ bool MiniTreasureRoom::init() {
 
     NodeQuery(layer).id("main-contents").id("scroll-layer").id("pages").id("page5").id("store-menu").ifOk([](auto sm) {
         #define replaceShop(whose) \
-        if (auto whose = typeinfo_cast<CCMenuItemSpriteExtra*>(sm->getChildByID(#whose"-shop"))) \
-            Intercepter::create(whose, [](Intercepter* inter, CCObject* sender) {  \
-                MiniShopLayer::create(static_cast<ShopType>(sender->getTag()))->show(); \
-            }); \
-        else log::error("Could not find shop {}!", #whose);
+            if (auto whose = typeinfo_cast<CCMenuItemSpriteExtra*>(sm->getChildByID(#whose"-shop"))) \
+                Intercepter::create(whose, [](Intercepter* inter, CCObject* sender) {  \
+                    MiniShopLayer::create(static_cast<ShopType>(sender->getTag()))->show(); \
+                }); \
+            else log::error("Could not find shop {}!", #whose);
 
         replaceShop(scratch);
         replaceShop(creator);

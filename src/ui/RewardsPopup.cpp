@@ -17,12 +17,12 @@ static CCSprite* makePathSprite() {
         p->updateState();
         return p;
     }
-    return CCSprite::create("noPath.png"_spr);
+    return CCSprite::createWithSpriteFrameName("noPath.png"_spr);
 }
 
 bool RewardsPopup::init() {
     if (!Popup::init(250, 80)) return false;
-    GivePopupStandardIds(RewardsPopup);
+    setID("RewardsPopup"_spr);
 
     auto helper = PRHelper::get();
 
@@ -33,20 +33,20 @@ bool RewardsPopup::init() {
         .children(
             Make<Button>::createFrameName("quests.png"_spr, [](auto) {
                 ChallengesPage::create()->show();
-            }).listen(QuestStatusEvent(), [helper](Button* btn) {
-                if (helper->hasQuestAvailable()) {
-                    if (btn->getChildByID("alert")) return;
-                    Make<CCSprite>::createFrameName("exMark_001.png")
-                        .scale(.625f)
-                        .id("alert")
-                        .pos(45.f, 46.875f)
-                        .parent(btn);
-                } else {
-                    if (auto alert = btn->getChildByID("alert")) {
+            })
+            .withMake([helper](auto btn) {
+                btn.listen(QuestStatusEvent(), [helper, btn] {
+                    if (helper->hasQuestAvailable()) {
+                        if (btn->getChildByID("alert")) return;
+                        Make<CCSprite>::createFrameName("exMark_001.png")
+                            .scale(.625f)
+                            .id("alert")
+                            .pos(45.f, 46.875f)
+                            .parent(btn);
+                    } else if (auto alert = btn->getChildByID("alert")) {
                         alert->removeFromParent();
                     }
-                }
-            }).with([helper](auto btn) {
+                });
                 if (helper->hasQuestAvailable()) {
                     Make<CCSprite>::createFrameName("exMark_001.png")
                         .scale(.625f)
@@ -65,20 +65,19 @@ bool RewardsPopup::init() {
                     bibutton->setColor(ccColor3B{127, 127, 127});
                 }
                 page->show();
-            }).listen(ChestStatusEvent(), [helper](Button* btn) {
-                if (helper->hasChestAvailable()) {
-                    if (btn->getChildByID("alert")) return;
-                    Make<CCSprite>::createFrameName("exMark_001.png")
-                        .scale(.5f)
-                        .id("alert")
-                        .pos(CCPoint{40.f, 37.5f})
-                        .parent(btn);
-                } else {
-                    if (auto alert = btn->getChildByID("alert")) {
+            }).withMake([helper](auto btn) {
+                btn.listen(ChestStatusEvent(), [btn, helper] {
+                    if (helper->hasChestAvailable()) {
+                        if (btn->getChildByID("alert")) return;
+                        Make<CCSprite>::createFrameName("exMark_001.png")
+                            .scale(.5f)
+                            .id("alert")
+                            .pos(CCPoint{40.f, 37.5f})
+                            .parent(btn);
+                    } else if (auto alert = btn->getChildByID("alert")) {
                         alert->removeFromParent();
                     }
-                }
-            }).with([helper](auto btn) {
+                });
                 if (helper->hasChestAvailable()) {
                     if (btn->getChildByID("alert")) return;
                     Make<CCSprite>::createFrameName("exMark_001.png")

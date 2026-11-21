@@ -78,6 +78,7 @@ jobs:
               -o /tmp/geode-cli.zip
 
           unzip -q /tmp/geode-cli.zip -d /opt/geode-cli
+          
           rm /tmp/geode-cli.zip
 
       - name: Build the mod

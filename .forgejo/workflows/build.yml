@@ -56,6 +56,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Update CLI (remind me to remove this)
+        run: >
+          #!/usr/bin/env bash
+          set -eux
+          set -o pipefail
+
+          GEODE_CLI_REQUEST="$(curl -fsSL ${AUTH_HEADER:+-H "$AUTH_HEADER"} https://api.github.com/repos/geode-sdk/cli/releases/latest)"
+          GEODE_CLI_VERSION="$(echo $GEODE_CLI_REQUEST | grep -Po '"tag_name":\s*"\Kv[^"]+')"
+
+          echo "Installing Geode CLI ${GEODE_CLI_VERSION}"
+
+          if [ "${{ runner.arch }}" = "ARM64" ]; then
+              CLI_SUFFIX="linux-arm"
+          else
+              CLI_SUFFIX="linux"
+          fi
+
+          curl -fsSL ${AUTH_HEADER:+-H "$AUTH_HEADER"} \
+              "https://github.com/geode-sdk/cli/releases/download/${GEODE_CLI_VERSION}/geode-cli-${GEODE_CLI_VERSION}-${CLI_SUFFIX}.zip" \
+              -o /tmp/geode-cli.zip
+
+          unzip -q /tmp/geode-cli.zip -d /opt/geode-cli
+          rm /tmp/geode-cli.zip
+
       - name: Build the mod
         uses: https://codeberg.org/geode-sdk/build-geode-mod@main
         with:

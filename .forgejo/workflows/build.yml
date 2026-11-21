@@ -77,7 +77,7 @@ jobs:
               "https://github.com/geode-sdk/cli/releases/download/${GEODE_CLI_VERSION}/geode-cli-${GEODE_CLI_VERSION}-${CLI_SUFFIX}.zip" \
               -o /tmp/geode-cli.zip
 
-          unzip -q /tmp/geode-cli.zip -d /opt/geode-cli
+          unzip -qo /tmp/geode-cli.zip -d /opt/geode-cli
           
           rm /tmp/geode-cli.zip
 

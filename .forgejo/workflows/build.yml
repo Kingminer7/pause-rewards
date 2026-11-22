@@ -81,7 +81,7 @@ jobs:
           
           rm /tmp/geode-cli.zip
           
-          geode sdk update nightly
+          geode sdk update stable
           
           geode sdk install-binaries -p ${{ matrix.config.target }}
 

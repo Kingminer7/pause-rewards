@@ -80,6 +80,8 @@ jobs:
           unzip -qo /tmp/geode-cli.zip -d /opt/geode-cli
           
           rm /tmp/geode-cli.zip
+          
+          geode sdk install-binaries -p ${{ matrix.config.target }}
 
       - name: Build the mod
         uses: https://codeberg.org/geode-sdk/build-geode-mod@main

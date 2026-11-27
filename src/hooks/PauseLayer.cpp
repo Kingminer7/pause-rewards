@@ -12,8 +12,7 @@ using namespace emerald::prelude;
 class $modify(RewardPause, PauseLayer) {
     struct Fields {
         ~Fields() {
-            PRHelper::get()->togglePauseHooks(false);
-            PRHelper::get()->toggleGeneralHooks(false);
+            PRHelper::get()->toggleListenHooks(false);
         }
     };
 
@@ -38,8 +37,7 @@ class $modify(RewardPause, PauseLayer) {
             .intoParent(menu)
             .updateLayout();
 
-        helper->togglePauseHooks(true);
-        helper->toggleGeneralHooks(true);
+        helper->toggleListenHooks(true);
         helper->m_fmodGroup->setVolume(FMODAudioEngine::get()->m_sfxVolume);
 
         const auto& check = [this](bool quests, bool chests) {
@@ -69,8 +67,7 @@ class $modify(RewardPause, PauseLayer) {
     }
 
     void onQuit(CCObject* sender) {
-        PRHelper::get()->togglePauseHooks(false);
-        PRHelper::get()->toggleGeneralHooks(false);
+        PRHelper::get()->toggleListenHooks(false);
         PauseLayer::onQuit(sender);
     }
 

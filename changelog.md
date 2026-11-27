@@ -1,3 +1,7 @@
+# 1.7.1
+
+- Fixed a bug where some audio wouldn't play correctly with the mod installed, such as the practice mode music.
+
 # 1.7.0
 
 - Made it <cg>s</c>o you can only have the button to open the popup, due to how much was added to the pause menu in 2.209

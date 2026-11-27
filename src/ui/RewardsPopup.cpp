@@ -23,6 +23,7 @@ static CCSprite* makePathSprite() {
 bool RewardsPopup::init() {
     if (!Popup::init(250, 80)) return false;
     setID("RewardsPopup"_spr);
+    PRHelper::get()->toggleAudioHooks(true);
 
     auto helper = PRHelper::get();
 
@@ -128,6 +129,11 @@ bool RewardsPopup::init() {
         ).layout(RowLayout::create()->setAutoScale(false))
         .parentAtPos(m_mainLayer, Anchor::Center);
     return true;
+}
+
+void RewardsPopup::onClose(CCObject* cc_object) {
+    Popup::onClose(cc_object);
+    PRHelper::get()->toggleAudioHooks(false);
 }
 
 void RewardsPopup::keyDown(enumKeyCodes key, double stamp) {

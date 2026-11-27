@@ -4,8 +4,8 @@ class PRHelper {
 protected:
     PRHelper() = default;
 
-    std::vector<geode::Hook*> m_pauseHooks{};
-    std::vector<geode::Hook*> m_generalHooks{};
+    std::vector<geode::Hook*> m_audioHooks{};
+    std::vector<geode::Hook*> m_listenHooks{};
 public:
 
     bool hasChestAvailable();
@@ -13,10 +13,10 @@ public:
 
     FMOD::ChannelGroup* m_fmodGroup = nullptr;
 
-    void togglePauseHooks(bool enabled);
-    void toggleGeneralHooks(bool enabled);
-    void addPauseHook(geode::Hook* hook);
-    void addGeneralHook(geode::Hook* hook);
+    void toggleAudioHooks(bool enabled);
+    void toggleListenHooks(bool enabled);
+    void addAudioHook(geode::Hook* hook);
+    void addListenHook(geode::Hook* hook);
 
     static PRHelper* get();
 };

@@ -8,5 +8,6 @@ protected:
 	size_t m_sogress = 0;
 public:
 	bool init() override;
+	void onClose(CCObject*) override;
 	static RewardsPopup* create();
 };

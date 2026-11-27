@@ -7,7 +7,7 @@ class $modify(RewardGM, GameManager) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("GameManager::fadeInMusic")) {
             auto helper = PRHelper::get();
-            helper->addGeneralHook(h.unwrap());
+            helper->addAudioHook(h.unwrap());
         }
     }
 

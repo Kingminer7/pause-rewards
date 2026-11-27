@@ -7,7 +7,7 @@ class $modify(RewardFMOD, FMODAudioEngine) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("FMODAudioEngine::playMusic")) {
             auto helper = PRHelper::get();
-            helper->addPauseHook(h.unwrap());
+            helper->addAudioHook(h.unwrap());
         }
     }
 

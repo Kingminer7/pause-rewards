@@ -7,7 +7,7 @@ class $modify(HookedFMODSystem, FMOD::System) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("FMOD::System::playSound")) {
             auto helper = PRHelper::get();
-            helper->addPauseHook(h.unwrap());
+            helper->addAudioHook(h.unwrap());
         }
     }
 

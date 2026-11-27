@@ -30,32 +30,32 @@ bool PRHelper::hasQuestAvailable() {
     return false;
 }
 
-void PRHelper::togglePauseHooks(bool toggled) {
-    for (auto hook : m_pauseHooks) {
+void PRHelper::toggleAudioHooks(bool toggled) {
+    for (auto hook : m_audioHooks) {
         if (auto res = hook->toggle(toggled); !res) {
             log::warn("Failed to toggle {} hook - {}", hook->getDisplayName(), res.unwrapErr());
         }
     }
 }
 
-void PRHelper::toggleGeneralHooks(bool toggled) {
-    for (auto hook : m_generalHooks) {
+void PRHelper::toggleListenHooks(bool toggled) {
+    for (auto hook : m_listenHooks) {
         if (auto res = hook->toggle(toggled); !res) {
             log::warn("Failed to toggle {} hook - {}", hook->getDisplayName(), res.unwrapErr());
         }
     }
 }
 
-void PRHelper::addPauseHook(Hook* hook) {
-    m_pauseHooks.push_back(hook);
+void PRHelper::addAudioHook(Hook* hook) {
+    m_audioHooks.push_back(hook);
     hook->setAutoEnable(false);
     if (auto res = hook->disable(); !res) {
         log::warn("Failed to disable {} hook - {}", hook->getDisplayName(), res.unwrapErr());
     }
 }
 
-void PRHelper::addGeneralHook(Hook* hook) {
-    m_generalHooks.push_back(hook);
+void PRHelper::addListenHook(Hook* hook) {
+    m_listenHooks.push_back(hook);
     hook->setAutoEnable(false);
     if (auto res = hook->disable(); !res) {
         log::warn("Failed to disable {} hook - {}", hook->getDisplayName(), res.unwrapErr());

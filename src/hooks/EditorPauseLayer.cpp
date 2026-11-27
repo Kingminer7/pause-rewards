@@ -12,7 +12,7 @@ using namespace emerald::prelude;
 class $modify(RewardEditorPause, EditorPauseLayer) {
     struct Fields {
         ~Fields() {
-            PRHelper::get()->toggleGeneralHooks(false);
+            PRHelper::get()->toggleListenHooks(false);
         }
     };
 
@@ -41,7 +41,7 @@ class $modify(RewardEditorPause, EditorPauseLayer) {
         }).id("rewards-button"_spr)
             .intoParent(menu)
             .updateLayout();
-        helper->toggleGeneralHooks(true);
+        helper->toggleListenHooks(true);
 
         const auto& check = [this](bool quests, bool chests) {
             NodeQuery(this).id("settings-menu").id<CCMenuItemSpriteExtra>("rewards-button"_spr).index(0).type<CCSprite>().ifOk([quests, chests](auto node) {

@@ -10,7 +10,7 @@ class $modify(RewardGSM, GameStatsManager) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("GameStatsManager::storeRewardState")) {
             auto helper = PRHelper::get();
-            helper->addGeneralHook(h.unwrap());
+            helper->addListenHook(h.unwrap());
         }
     }
 

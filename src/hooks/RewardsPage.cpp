@@ -8,7 +8,7 @@ class $modify(RewardsPage) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("RewardsPage::rewardsStatusFinished")) {
             auto helper = PRHelper::get();
-            helper->addGeneralHook(h.unwrap());
+            helper->addListenHook(h.unwrap());
         }
     }
 

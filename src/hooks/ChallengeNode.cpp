@@ -8,7 +8,7 @@ class $modify(ChallengeNode) {
     static void onModify(auto& self) {
         if (auto h = self.getHook("ChallengeNode::onClaimReward")) {
             auto helper = PRHelper::get();
-            helper->addGeneralHook(h.unwrap());
+            helper->addListenHook(h.unwrap());
         }
     }
 

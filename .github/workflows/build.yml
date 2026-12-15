@@ -68,6 +68,9 @@ jobs:
           body: Development release for commit ${{ github.sha }}.
           files: ${{ steps.merge.outputs.build-output }}/*
 
+      - uses: actions/checkout@v7
+        if: ${{ ( github.event.inputs.build_type == 'release' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, '[rel]')) ) }}
+
       - name: Read mod version & mod id
         if: ${{ ( github.event.inputs.build_type == 'release' || (github.event_name == 'push' && startsWith(github.event.head_commit.message, '[rel]')) ) }}
         id: read_version

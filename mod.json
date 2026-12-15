@@ -8,7 +8,7 @@
   },
   "id": "km7dev.quests_in_pause_menu",
   "name": "Pause Rewards",
-  "version": "v1.7.1",
+  "version": "v1.7.2",
   "developer": "km7dev",
   "description": "Adds a popup for rewards to the pause menu.",
   "resources": {

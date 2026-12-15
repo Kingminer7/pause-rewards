@@ -23,7 +23,7 @@ if (DEFINED ENV{EMERALD_GEODE_LIB})
     add_subdirectory($ENV{EMERALD_GEODE_LIB} ${CMAKE_CURRENT_BINARY_DIR}/emerald)
 else()
     message(STATUS "Fetching Emerald via CPM")
-    CPMAddPackage("gh:kingminer7/emerald#89d4be7")
+    CPMAddPackage("gh:kingminer7/emerald#32f0c16")
 endif()
 
 setup_geode_mod(${PROJECT_NAME})

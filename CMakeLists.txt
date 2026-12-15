@@ -18,9 +18,13 @@ endif()
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
 set(EMERALD_SKIP_ACTIONS ON)
-set(EMERALD_SKIP_NODES ON)
-CPMAddPackage("gh:kingminer7/emerald#main")
-#add_subdirectory(../emerald ${CMAKE_CURRENT_BINARY_DIR}/emerald)
+if (DEFINED ENV{EMERALD_GEODE_LIB})
+    message(STATUS "Found Emerald: $ENV{EMERALD_GEODE_LIB}")
+    add_subdirectory($ENV{EMERALD_GEODE_LIB} ${CMAKE_CURRENT_BINARY_DIR}/emerald)
+else()
+    message(STATUS "Fetching Emerald via CPM")
+    CPMAddPackage("gh:kingminer7/emerald#89d4be7")
+endif()
 
 setup_geode_mod(${PROJECT_NAME})
 

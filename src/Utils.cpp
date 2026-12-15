@@ -1,9 +1,9 @@
 #include "Utils.hpp"
 
-#include <emerald/utils/NodeQuery.hpp>
+#include <emerald/Emerald.hpp>
 
 using namespace geode::prelude;
-using namespace emerald;
+using namespace emerald::prelude;
 
 bool PRHelper::hasChestAvailable() {
     auto gsm = GameStatsManager::get();
@@ -17,7 +17,6 @@ bool PRHelper::hasChestAvailable() {
     auto smallChest = typeinfo_cast<GJRewardItem *>(gsm->m_rewardItems->objectForKey(2));
 
     return bigChest && smallChest && (bigChest->m_timeRemaining == 0 || smallChest->m_timeRemaining == 0);
-    return false;
 }
 
 bool PRHelper::hasQuestAvailable() {
@@ -65,4 +64,21 @@ void PRHelper::addListenHook(Hook* hook) {
 PRHelper* PRHelper::get() {
     static auto instance = new PRHelper;
     return instance;
+}
+
+$on_mod(Loaded) {
+    ButtonSettingPressedEventV3(Mod::get(), "thx").listen([] (auto buttonKey) {
+        static std::vector<ThanksPopup::Credit> credits = {
+            PlayerCredit{
+                .username = "Starry",
+                .accountId = 21431467,
+                .userId = 193244990,
+                .whatFor = "Recreation of the quests sprite.",
+                .btns = {
+                    {"github.png"_gode, "https://github.com/StarryDawn72/"}
+                }
+            },
+        };
+        ThanksPopup::create(Style::Geode, credits)->show();
+    }).leak();
 }

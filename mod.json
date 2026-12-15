@@ -1,5 +1,5 @@
 {
-  "geode": "6.0.0",
+  "geode": "6.1.0",
   "gd": {
     "win": "2.2091",
     "android": "2.2091",
@@ -60,6 +60,12 @@
       "type": "bool",
       "name": "Let's go gambling!",
       "default": false
+    },
+    "thx": {
+      "type": "button",
+      "buttons": {
+        "thx": "Special Thanks"
+      }
     }
   }
 }

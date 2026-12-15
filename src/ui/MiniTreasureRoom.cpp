@@ -11,7 +11,12 @@ using namespace emerald::prelude;
 bool MiniTreasureRoom::init() {
     auto layer = SecretRewardsLayer::create(false);
     if (!PRMiniLayer::init(layer, layer->getChildByID("exit-menu")->getChildByType<CCMenuItemSpriteExtra*>(0))) return false;
-    addBackgroundNode(layer->getChildByID("background"));
+    auto background = layer->getChildByID("background");
+    if (auto shader = layer->getChildByID("shader-background")) {
+        if (background) background->setVisible(true);
+        shader->removeFromParent();
+    }
+    addBackgroundNode(background);
 
     NodeQuery(layer).id("main-contents").id("scroll-layer").id("pages").id("page5").id("store-menu").ifOk([](auto sm) {
         #define replaceShop(whose) \

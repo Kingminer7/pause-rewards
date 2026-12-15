@@ -1,14 +1,14 @@
 #pragma once
 
 #include <emerald/Prelude.hpp>
-#include <emerald/nodes/MiniLayer.hpp>
+#include <emerald/ui/MiniLayer.hpp>
 
 using namespace emerald::prelude;
 
 template <class T = cocos2d::CCLayer>
 class PRMiniLayer : public MiniLayer<T> {
 protected:
-    bool init(T* layer, CCMenuItemSpriteExtra* closeBtn) override {
+    bool init(T* layer, cocos2d::CCNode* closeBtn) override {
         if (!MiniLayer<T>::init(layer, closeBtn)) return false;
         this->setID(fmt::format("Mini{}"_spr, geode::cocos::getObjectName(layer)));
         if (auto geodify = layer->getChildByID("omgrod.geodify/swelvy-background")) {
@@ -20,7 +20,7 @@ protected:
     std::vector<cocos2d::CCNode*> m_backgrounds;
     bool m_hiddenBg = false;
 public:
-    static PRMiniLayer* create(T* layer, CCMenuItemSpriteExtra* closeBtn) {
+    static PRMiniLayer* create(T* layer, cocos2d::CCNode* closeBtn) {
         auto ret = new PRMiniLayer;
         if (ret->init(layer, closeBtn)) return ret->autorelease(), ret;
         return delete ret, nullptr;

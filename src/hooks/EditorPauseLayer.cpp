@@ -24,17 +24,12 @@ class $modify(RewardEditorPause, EditorPauseLayer) {
 
         auto menu = getChildByID("settings-menu");
 
-        auto btnNode = Make<NineSlice>::create("GJ_button_05.png")
-            .size(82, 26)
-            .children(
-                Make<Label>::create("Rewards", "bigFont.fnt")
-                    .limitWidth(50.f)
-                    .posAnchored(Anchor::Center, {-8, 1}),
-                Make<CCSprite>::createFrameName("rewards.png"_spr)
-                    .scale(.3)
-                    .posAnchored(Anchor::Right, {-13.825, .5})
-            )
-            .layout(AnchorLayout::create());
+        auto btnNode = Make<ButtonBackgroundSprite>::createNodeLabel(Make<CCSprite>::createFrameName("rewards.png"_spr),"Rewards", "bigFont.fnt", "GJ_button_05.png")
+            .btnWidth(82)
+            .btnHeight(26)
+            .nodeScale(.3f)
+            .padding(6.f, 4.f, 6.f, 4.f)
+            .nodeAlign(ButtonBackgroundSprite::NodeAlignment::Right);
 
         Make<CCMenuItemSpriteExtra>::createCB(btnNode, [](auto){
             RewardsPopup::create()->show();

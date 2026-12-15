@@ -1,3 +1,9 @@
+# 1.7.2
+
+- Disable the Menu Shaders node on the Mini Treasure Room (in case it gets ported)
+- A few minor adjustments
+- Add a special thanks popup to settings
+
 # 1.7.1
 
 - Fixed a bug where some audio wouldn't play correctly with the mod installed, such as the practice mode music.

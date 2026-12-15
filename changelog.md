@@ -3,6 +3,7 @@
 - Disable the Menu Shaders node on the Mini Treasure Room (in case it gets ported)
 - A few minor adjustments
 - Add a special thanks popup to settings
+- Move back to GitHub because I still can't build my mods for v6 on codeberg
 
 # 1.7.1
 

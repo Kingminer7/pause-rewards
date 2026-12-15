@@ -19,7 +19,8 @@
     }
   },
   "links": {
-    "source": "https://codeberg.org/km7dev/rewards-in-pause"
+    "source": "https://github.com/kingminer7/pause-rewards",
+    "community": "https://discord.gg/UJrGkkSzXc"
   },
   "dependencies": {
     "geode.node-ids": ">=1.24.0-beta.1"

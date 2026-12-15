@@ -103,4 +103,6 @@ jobs:
           body: |
             ${{ env.CHANGELOG }}
           draft: false
-          files: ${{ steps.merge.outputs.build-output }}/*
+          files: |
+            ${{ steps.merge.outputs.build-output }}/*.geode
+            ${{ steps.merge.outputs.build-output }}/*.pdb

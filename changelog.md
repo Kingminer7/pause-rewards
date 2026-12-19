@@ -1,3 +1,7 @@
+# 1.7.3
+
+- Fix the community shop's back button
+
 # 1.7.2
 
 - Disable the Menu Shaders node on the Mini Treasure Room (in case it gets ported)

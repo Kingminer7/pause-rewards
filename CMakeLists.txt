@@ -3,7 +3,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
-project(QuestsinPauseMenu VERSION 1.7.0)
+project(QuestsinPauseMenu VERSION 1.7.3)
 
 file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS src/*.cpp)
 
@@ -23,7 +23,7 @@ if (DEFINED ENV{EMERALD_GEODE_LIB})
     add_subdirectory($ENV{EMERALD_GEODE_LIB} ${CMAKE_CURRENT_BINARY_DIR}/emerald)
 else()
     message(STATUS "Fetching Emerald via CPM")
-    CPMAddPackage("gh:kingminer7/emerald#32f0c16")
+    CPMAddPackage("gh:kingminer7/emerald#7704d45")
 endif()
 
 setup_geode_mod(${PROJECT_NAME})

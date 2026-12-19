@@ -1,8 +1,13 @@
 #include "MiniShopLayer.hpp"
 
+#include <emerald/utils/NodeSearch.hpp>
+
 bool MiniShopLayer::init(ShopType type) {
     auto layer = GJShopLayer::create(type);
-    if (!PRMiniLayer::init(layer, layer->getChildByType<CCMenu*>(0)->getChildByType<CCMenuItemSpriteExtra*>(0))) return false;
+    auto btn = search::NodeSearch()
+        .type<CCMenu>(0)
+        .spriteFrame("GJ_arrow_03_001.png").search(layer);
+    if (!PRMiniLayer::init(layer, btn)) return false;
     addBackgroundNode(layer->getChildByType<CCSprite>(0));
     return true;
 }

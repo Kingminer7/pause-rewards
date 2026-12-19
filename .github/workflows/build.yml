@@ -51,7 +51,7 @@ jobs:
       contents: write
 
     steps:
-      - name: Merge builtmod
+      - name: Merge built mod
         id: merge
         uses: geode-sdk/build-geode-mod-docker/merge@v1
         with:
